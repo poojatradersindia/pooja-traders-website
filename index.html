@@ -151,8 +151,8 @@ document.querySelectorAll('a[href$=".html"]').forEach(a=>{const name=a.getAttrib
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (() => {
-  const SUPABASE_URL = "PASTE_SUPABASE_PROJECT_URL";
-  const SUPABASE_ANON_KEY = "PASTE_SUPABASE_ANON_KEY";
+  const SUPABASE_URL = "https://zbxglhbipxjfrtpvcls.supabase.co/";
+  const SUPABASE_ANON_KEY = "https://zbxglhbipxjfrtpvcls.supabase.co/";
   const grid = document.getElementById("managed-product-grid");
   if (!grid || SUPABASE_URL.startsWith("PASTE_") || SUPABASE_ANON_KEY.startsWith("PASTE_") || !window.supabase) {
     if (grid) grid.innerHTML = '<p class="muted">Our featured product collection will be updated soon. Please contact us for our current range.</p>';
