@@ -1,26 +1,39 @@
-POOJA TRADERS — COMPACT WEBSITE PACKAGE
+POOJA TRADERS — UPDATED WEBSITE PACKAGE
 
-FILES
-- index.html: compact public export website
-- admin.html: product photo Add / Edit / Delete panel
-- images/: existing name-wise sandstone and cobbles photos
-- supabase-schema.sql: database/storage setup reference
+PACKAGE CONTENTS
+- index.html: public Pooja Traders website and Netlify enquiry form
+- admin.html: protected product photo Add / Edit / Delete panel
+- images/: all existing sandstone and cobbles photographs from the supplied Final ZIP
+- supabase-schema.sql: database, storage bucket and access policies for the Admin Panel
 
-WHAT I CHANGED
-- Reduced the height of the home banner and page sections.
-- Tightened product cards and gallery spacing so the site feels shorter.
-- Kept the existing Pooja Traders design, product text, and name-wise photos.
-- Kept the existing Supabase project URL and publishable key configuration in the website files.
+WHAT IS INCLUDED
+- Original website design, content and existing product photographs are preserved.
+- Contact form submits through Netlify Forms; visitors do not need to open their email app.
+- Admin Panel supports adding products with photos, editing product details/photos, and deleting products. When a photo is replaced or a product is deleted, the old Supabase-hosted photo is also removed from the product-photos bucket.
+- Existing Supabase project URL and publishable key are retained in the site files.
+- Social media section is included on the Contact page and in the footer for Instagram, Facebook, LinkedIn and YouTube. These are clearly marked as coming soon until you provide the official profile URLs; no links have been guessed.
 
-HOW TO UPLOAD
-1. Extract this ZIP.
-2. Upload index.html, admin.html, and the complete images folder to the same website root on Netlify/hosting.
-3. Keep the images folder beside index.html; do not rename it.
-4. Open your domain to view the website.
-5. Open https://poojatradersindia.com/admin.html to access the admin login.
+DEPLOY TO NETLIFY
+1. Extract this ZIP on your computer.
+2. In Netlify, open the existing Pooja Traders site and use Deploys → deploy manually.
+3. Drag the extracted website folder (the folder containing index.html, admin.html and images/) into the deploy area. Do not upload the ZIP itself if Netlify asks for an extracted folder.
+4. After deployment, open the live website and test the Contact form with a test enquiry.
+
+EMAIL ALERT FOR ENQUIRIES (ONE-TIME NETLIFY SETUP)
+1. In Netlify open Site configuration → Notifications.
+2. Find Form submission notifications and choose Add notification → Email notification.
+3. Select the website-enquiry form (or all form submissions) and enter: pooja.traders.5256@gmail.com
+4. Save, then submit a test enquiry and confirm the email arrives.
+Note: the form submissions are collected by Netlify. The email alert is controlled by the site's Netlify notification setting; it cannot be enabled just by editing this ZIP.
+
+ADMIN PANEL REQUIREMENTS
+- Admin URL after deployment: https://poojatradersindia.com/admin.html
+- The Admin Panel uses the configured Supabase project.
+- In Supabase, run supabase-schema.sql in SQL Editor if the products table, product-photos bucket and policies are not already configured.
+- Create/confirm your admin user in Supabase Authentication → Users. Public sign-up is not enabled.
+- Test admin login, add one test product/photo, confirm it appears on the public site, then delete the test product.
 
 IMPORTANT
-- This ZIP is a website package, not a deployment. It does not upload itself to your live domain.
-- The Admin Panel needs the existing Supabase project, product table, storage bucket and policies to remain active.
-- Do not share your admin password or any Supabase secret/service_role key. The website uses a publishable public key only.
-- If the Supabase setup has changed, verify it before relying on photo uploads.
+- This ZIP is the website package; it does not itself deploy the site or configure Netlify email notifications.
+- The live Admin Panel will work only if the Supabase project, admin account, database table, storage bucket and policies are active and match this configuration.
+- Never share your admin password or a Supabase secret/service_role key. The website uses only the publishable public key.

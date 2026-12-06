@@ -72,6 +72,20 @@ async function loadProducts(){
  $("products").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editProduct(b.dataset.edit));
  $("products").querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteProduct(b.dataset.delete));
 }
+function storageObjectPath(publicUrl){
+ try{
+  const u=new URL(publicUrl);
+  const marker="/storage/v1/object/public/product-photos/";
+  const i=u.pathname.indexOf(marker);
+  return i>=0?decodeURIComponent(u.pathname.slice(i+marker.length)):null;
+ }catch{return null;}
+}
+async function removeStoredPhoto(publicUrl){
+ const path=storageObjectPath(publicUrl);
+ if(!path)return;
+ const {error}=await db.storage.from("product-photos").remove([path]);
+ if(error)console.warn("Photo cleanup failed:",error.message);
+}
 async function editProduct(id){
  const {data,error}=await db.from("products").select("*").eq("id",id).single();
  if(error)return status(error.message);
@@ -97,16 +111,22 @@ $("productForm").onsubmit=async e=>{
    const {data:urlData}=db.storage.from("product-photos").getPublicUrl(path);imageUrl=urlData.publicUrl;
   }
   if(!imageUrl)throw new Error("Please select a product photo.");
+  const previousImage=editingImage;
   const record={id,name:$("name").value.trim(),description:$("description").value.trim(),image_url:imageUrl};
   const {error}=await db.from("products").upsert(record);if(error)throw error;
+  // Remove the previous hosted image only after the database successfully points to the new one.
+  if(file && previousImage && previousImage!==imageUrl) await removeStoredPhoto(previousImage);
   resetForm();await loadProducts();status("Saved. Your public website catalogue will show this product.");
  }catch(err){status("Save failed: "+(err.message||err));}
  finally{$("saveBtn").disabled=false;}
 };
 async function deleteProduct(id){
  if(!confirm("Delete this product from the website?"))return;
+ const {data,error:readError}=await db.from("products").select("image_url").eq("id",id).single();
+ if(readError)return status("Could not find product: "+readError.message);
  const {error}=await db.from("products").delete().eq("id",id);
  if(error)return status("Delete failed: "+error.message);
- await loadProducts();status("Product deleted.");
+ if(data && data.image_url)await removeStoredPhoto(data.image_url);
+ await loadProducts();status("Product and its stored photo deleted.");
 }
 </script></body></html>
