@@ -1,54 +1,26 @@
-POOJA TRADERS WEBSITE + ADMIN PANEL — SETUP GUIDE
+POOJA TRADERS — COMPACT WEBSITE PACKAGE
 
-WHAT IS INCLUDED
-- index.html: public export website.
-- admin.html: password-protected product manager.
-- supabase-schema.sql: database and photo-storage setup.
-- This is a static website with cloud-backed product management.
+FILES
+- index.html: compact public export website
+- admin.html: product photo Add / Edit / Delete panel
+- images/: existing name-wise sandstone and cobbles photos
+- supabase-schema.sql: database/storage setup reference
 
-IMPORTANT: Gmail alone does not create online photo storage or an admin database.
-The Admin Panel uses Supabase (free tier available). You must create the project and connect it once.
-I cannot create a Supabase account, accept its terms, or access your password on your behalf.
+WHAT I CHANGED
+- Reduced the height of the home banner and page sections.
+- Tightened product cards and gallery spacing so the site feels shorter.
+- Kept the existing Pooja Traders design, product text, and name-wise photos.
+- Kept the existing Supabase project URL and publishable key configuration in the website files.
 
-STEP 1 — CREATE THE CLOUD BACKEND
-1. Open https://supabase.com/ on your laptop and create/sign in to your account using your Gmail.
-2. Create a new project named pooja-traders. Save the database password privately.
-3. In the project, open SQL Editor > New query.
-4. Open supabase-schema.sql from this package, copy all its contents, paste into SQL Editor and click Run.
-5. Go to Project Settings > API (or Data API / API Keys depending on dashboard layout).
-6. Copy the Project URL and the anon / publishable public key. NEVER use the service_role or secret key in website files.
+HOW TO UPLOAD
+1. Extract this ZIP.
+2. Upload index.html, admin.html, and the complete images folder to the same website root on Netlify/hosting.
+3. Keep the images folder beside index.html; do not rename it.
+4. Open your domain to view the website.
+5. Open https://poojatradersindia.com/admin.html to access the admin login.
 
-STEP 2 — CREATE YOUR ADMIN LOGIN
-1. In Supabase, open Authentication > Users.
-2. Add a user with your own email and a strong password.
-3. Confirm the user if the dashboard asks.
-4. Keep public sign-ups disabled. Only create admin users you trust.
-
-STEP 3 — CONNECT THE WEBSITE
-1. Open index.html in a text editor (Notepad / VS Code).
-2. Find these two lines near the bottom:
-   const SUPABASE_URL = "PASTE_SUPABASE_PROJECT_URL";
-   const SUPABASE_ANON_KEY = "PASTE_SUPABASE_ANON_KEY";
-3. Replace the placeholder text with your Project URL and anon / publishable public key.
-4. Open admin.html and replace the same two placeholder values there too.
-5. Save both files.
-
-STEP 4 — UPLOAD TO HOSTING
-1. Upload index.html and admin.html to the same website root folder (usually public_html).
-2. Open your website domain to see the public site.
-3. Open https://YOUR-DOMAIN/admin.html to log in and manage products.
-4. Log in, add product name, description and photo, then Save product.
-5. The product should appear in the Featured Products section on the public website.
-
-SECURITY
-- Never put your Supabase service_role / secret key in index.html or admin.html.
-- The supplied SQL gives public visitors read-only access to products and photos. Only authenticated users can add, edit or delete.
-- Keep public sign-ups disabled and do not share your admin password.
-- Turn on HTTPS/SSL in your hosting dashboard.
-
-LIMITATIONS / NOTES
-- The Admin Panel manages the Featured Products catalogue (name, description and image). It does not edit every paragraph, logo, menu or design element on the site.
-- The enquiry form currently opens the visitor's email app; it does not store enquiries in a database.
-- Product image uploads are limited to 8 MB each (JPG, PNG, WebP).
-- Changes are saved online in Supabase and remain available when you update the HTML design, provided you keep the same Supabase project and configuration.
-- This package is not live yet; it still needs the one-time Supabase setup and hosting upload.
+IMPORTANT
+- This ZIP is a website package, not a deployment. It does not upload itself to your live domain.
+- The Admin Panel needs the existing Supabase project, product table, storage bucket and policies to remain active.
+- Do not share your admin password or any Supabase secret/service_role key. The website uses a publishable public key only.
+- If the Supabase setup has changed, verify it before relying on photo uploads.
